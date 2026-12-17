@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    INTENTIONALLY VULNERABLE. Do not copy these package versions anywhere.
+    This project is the ground truth for the check_package tool and the evals:
+    its "dotnet list package (vulnerable)" output lives in ../ground-truth/.
+    It is not part of AppSecAssistant.slnx and is never deployed.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Keep the audit on so the warnings stay visible, but don't fail the restore. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <!-- NU1510: .NET 10 says these framework packages need not be referenced. Here that is the point. -->
+    <NoWarn>$(NoWarn);NU1510</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Known vulnerable: improper handling of exceptional conditions (GHSA-5crp-9r3c-p9vr) -->
+    <PackageReference Include="Newtonsoft.Json" Version="12.0.1" />
+    <!-- Known vulnerable: remote code execution (CVE-2021-26701) -->
+    <PackageReference Include="System.Text.Encodings.Web" Version="4.5.0" />
+    <!-- Known vulnerable: several advisories from 2017-2018 -->
+    <PackageReference Include="System.Net.Http" Version="4.3.0" />
+    <!-- Control: no known vulnerabilities, should NOT be reported -->
+    <PackageReference Include="Humanizer.Core" Version="2.14.1" />
+  </ItemGroup>
+
+</Project>
